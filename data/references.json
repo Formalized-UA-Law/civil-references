@@ -5384,6 +5384,36 @@
       "values": [
         1197
       ]
+    },
+    {
+      "line": 19580,
+      "name": "creditorsClaimsArticleNamed",
+      "words": [
+        "1231"
+      ],
+      "values": [
+        1231
+      ]
+    },
+    {
+      "line": 18878,
+      "name": "article1231Title",
+      "words": [
+        "1231"
+      ],
+      "values": [
+        1231
+      ]
+    },
+    {
+      "line": 19619,
+      "name": "claimsArticle",
+      "words": [
+        "1281"
+      ],
+      "values": [
+        1281
+      ]
     }
   ],
   "guards": [
@@ -5396,7 +5426,7 @@
   "counts": {
     "reference": 262,
     "selfReference": 135,
-    "pin": 8
+    "pin": 11
   },
   "tallies": {
     "byKind": {

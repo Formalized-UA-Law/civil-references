@@ -54,13 +54,16 @@ PINS = [
     (3159, "nextPart", r"^(\d) порядок і строки вчинення дій щодо створення акціонерного товариства", ("5",), (5,)),
     (18326, "notWorkingMinimumWage", r"^(2) у разі каліцтва або іншого ушкодження здоров.?я фізичної особи яка в момент завдання шкоди не працювала розмір відшкодування визначається виходячи з розміру мінімальної заробітної плати$", ("2",), (1195,)),
     (18359, "notWorkingFormerEarnings", r"^(якщо потерпілий на момент завдання йому шкоди не працював) його середньомісячний заробіток дохід обчислюється за його бажанням виходячи з його заробітку до звільнення або звичайного розміру заробітної плати працівника його кваліфікації у цій місцевості", ("якщо потерпілий на момент завдання йому шкоди не працював",), (1197,)),
+    (19580, "creditorsClaimsArticleNamed", r"зобов.?язана задовольнити вимоги кредиторів спадкодавця що заявлені відповідно до статті (\d+) цього кодексу", ("1231",), (1231,)),
+    (18878, "article1231Title", r"^стаття (1231) спадкування обов.?язку відшкодувати майнову шкоду збитки та моральну шкоду яка була завдана спадкодавцем$", ("1231",), (1231,)),
+    (19619, "claimsArticle", r"^стаття (1281) пред.?явлення кредитором спадкодавця вимог до спадкоємців$", ("1281",), (1281,)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = [
     ("articles1099to1101", r"^стаття 1(?:099|100|101)\b", []),
 ]
 
-EXPECTED_COUNTS = {'reference': 262, 'selfReference': 135, 'pin': 8}
+EXPECTED_COUNTS = {'reference': 262, 'selfReference': 135, 'pin': 11}
 EXPECTED_TALLIES = {'byKind': {'article': 139, 'bareArticle': 28, 'other': 26, 'part': 64, 'point': 5},
  'notInForce': [[3000, 1470000]],
  'anchorMissing': [],
@@ -78,6 +81,11 @@ EXTRA_LEAN = [
     "",
     "/-- Two articles say how to count the earnings of a victim who was not working: 1195 and 1197. -/",
     "theorem not_working_victim_is_named_twice : notWorkingMinimumWage = [1195] ∧ notWorkingFormerEarnings = [1197] := by",
+    "  decide",
+    "",
+    "/-- Article 1277 speaks of claims «filed under article 1231»; the article on how a creditor",
+    "files claims is 1281. -/",
+    "theorem creditors_claims_article_differs : creditorsClaimsArticleNamed = article1231Title ∧ creditorsClaimsArticleNamed ≠ claimsArticle := by",
     "  decide",
     "",
 ]

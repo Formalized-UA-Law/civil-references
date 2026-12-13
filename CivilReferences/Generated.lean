@@ -437,6 +437,12 @@ def nextPart : List Nat := [5]
 def notWorkingMinimumWage : List Nat := [1195]
 /-- Line 18359: якщо потерпілий на момент завдання йому шкоди не працював. -/
 def notWorkingFormerEarnings : List Nat := [1197]
+/-- Line 19580: 1231. -/
+def creditorsClaimsArticleNamed : List Nat := [1231]
+/-- Line 18878: 1231. -/
+def article1231Title : List Nat := [1231]
+/-- Line 19619: 1281. -/
+def claimsArticle : List Nat := [1281]
 
 theorem reference_count : references.length = 262 := rfl
 theorem self_reference_count : selfReferences.length = 135 := rfl
@@ -479,6 +485,11 @@ theorem founders_liability_names_another_part : foundersLiabilityPart ≠ founde
 
 /-- Two articles say how to count the earnings of a victim who was not working: 1195 and 1197. -/
 theorem not_working_victim_is_named_twice : notWorkingMinimumWage = [1195] ∧ notWorkingFormerEarnings = [1197] := by
+  decide
+
+/-- Article 1277 speaks of claims «filed under article 1231»; the article on how a creditor
+files claims is 1281. -/
+theorem creditors_claims_article_differs : creditorsClaimsArticleNamed = article1231Title ∧ creditorsClaimsArticleNamed ≠ claimsArticle := by
   decide
 
 end CivilReferences.Generated
