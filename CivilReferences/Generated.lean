@@ -443,6 +443,52 @@ def creditorsClaimsArticleNamed : List Nat := [1231]
 def article1231Title : List Nat := [1231]
 /-- Line 19619: 1281. -/
 def claimsArticle : List Nat := [1281]
+/-- Line 1377: першою / другою. -/
+def guardianshipException : List Nat := [1, 2]
+/-- Line 1359: 1. -/
+def courtGuardianOfIncapable : List Nat := [1]
+/-- Line 1362: 2. -/
+def courtCuratorOfLimited : List Nat := [2]
+/-- Line 1365: 3. -/
+def courtGuardianOfChild : List Nat := [3]
+/-- Line 1368: 4. -/
+def courtCuratorOfMinor : List Nat := [4]
+/-- Line 20141: 22 1. -/
+def firstPoint221 : List Nat := [2201]
+/-- Line 20150: 22 1. -/
+def secondPoint221 : List Nat := [2201]
+/-- Line 5222: чотирнадцяти. -/
+def consentToTreatmentFrom : List Nat := [14]
+/-- Line 5225: повнолітня. -/
+def refusalOfTreatmentBy : List Nat := [18]
+/-- Line 5237: повнолітня. -/
+def healthInformationFor : List Nat := [18]
+/-- Line 5693: чотирнадцяти / опікунів. -/
+def travelInside : List Nat := [14]
+/-- Line 5702: шістнадцяти / піклувальників. -/
+def travelAbroad : List Nat := [16]
+/-- Line 20057: 257 / 258 / 362 / 559 / 681 / 728 / 786 / 1293. -/
+def quarantineExtends : List Nat := [257, 258, 362, 559, 681, 728, 786, 1293]
+/-- Line 13841: один / три. -/
+def contractorLimitation : List Nat := [863]
+/-- Line 17102: один. -/
+def chequeLimitation : List Nat := [1106]
+/-- Line 10049: другою. -/
+def trustRightsReferTo : List Nat := [2]
+/-- Line 4838: неповнолітньої особи. -/
+def limitationStartsForMinor : List Nat := [261]
+/-- Line 19373: неповнолітня або непрацездатна особа. -/
+def dependantIs : List Nat := [1265]
+/-- Line 19472: вважається таким що не прийняв її. -/
+def heirDeemedNotAccepted : List Nat := [1272]
+/-- Line 19421: вважається таким що прийняв спадщину. -/
+def heirDeemedAccepted : List Nat := [1268]
+/-- Line 4028: правочини між юридичними особами. -/
+def writtenBetweenEntities : List Nat := [1]
+/-- Line 4031: крім правочинів передбачених частиною першою статті 206. -/
+def writtenWithEntity : List Nat := [2]
+/-- Line 20396: кредитор. -/
+def leasingPointSaysCreditor : List Nat := [32]
 
 theorem reference_count : references.length = 262 := rfl
 theorem self_reference_count : selfReferences.length = 135 := rfl
@@ -490,6 +536,35 @@ theorem not_working_victim_is_named_twice : notWorkingMinimumWage = [1195] ∧ n
 /-- Article 1277 speaks of claims «filed under article 1231»; the article on how a creditor
 files claims is 1281. -/
 theorem creditors_claims_article_differs : creditorsClaimsArticleNamed = article1231Title ∧ creditorsClaimsArticleNamed ≠ claimsArticle := by
+  decide
+
+/-- Article 61 excepts «parts one and two» of article 60; the court cases about children stand
+in its parts three and four. -/
+theorem exception_points_to_the_adult_parts :
+    guardianshipException = courtGuardianOfIncapable ++ courtCuratorOfLimited ∧
+      (courtGuardianOfChild ++ courtCuratorOfMinor).all (fun p => !guardianshipException.contains p) = true := by
+  decide
+
+/-- Two points of the final provisions carry the number 22-1. -/
+theorem two_points_22_1 : firstPoint221 = secondPoint221 := by
+  decide
+
+/-- Consent to treatment from fourteen; refusal and information for an adult. -/
+theorem consent_comes_before_refusal :
+    (consentToTreatmentFrom.zip (refusalOfTreatmentBy ++ healthInformationFor)).all (fun p => decide (p.1 < p.2)) = true := by
+  decide
+
+/-- The quarantine point extends eight articles; the one-year periods of articles 863 and 1106
+are not among them. -/
+theorem quarantine_list_leaves_two_out :
+    (contractorLimitation ++ chequeLimitation).all (fun a => !quarantineExtends.contains a) = true := by
+  decide
+
+/-- The wordings of the remaining second-pass findings stand as pinned. -/
+theorem second_pass_wordings :
+    travelInside = [14] ∧ travelAbroad = [16] ∧ trustRightsReferTo = [2] ∧ limitationStartsForMinor = [261] ∧ dependantIs = [1265] ∧
+      heirDeemedNotAccepted = [1272] ∧ heirDeemedAccepted = [1268] ∧ writtenBetweenEntities = [1] ∧ writtenWithEntity = [2] ∧
+      leasingPointSaysCreditor = [32] := by
   decide
 
 end CivilReferences.Generated

@@ -5414,6 +5414,255 @@
       "values": [
         1281
       ]
+    },
+    {
+      "line": 1377,
+      "name": "guardianshipException",
+      "words": [
+        "першою",
+        "другою"
+      ],
+      "values": [
+        1,
+        2
+      ]
+    },
+    {
+      "line": 1359,
+      "name": "courtGuardianOfIncapable",
+      "words": [
+        "1"
+      ],
+      "values": [
+        1
+      ]
+    },
+    {
+      "line": 1362,
+      "name": "courtCuratorOfLimited",
+      "words": [
+        "2"
+      ],
+      "values": [
+        2
+      ]
+    },
+    {
+      "line": 1365,
+      "name": "courtGuardianOfChild",
+      "words": [
+        "3"
+      ],
+      "values": [
+        3
+      ]
+    },
+    {
+      "line": 1368,
+      "name": "courtCuratorOfMinor",
+      "words": [
+        "4"
+      ],
+      "values": [
+        4
+      ]
+    },
+    {
+      "line": 20141,
+      "name": "firstPoint221",
+      "words": [
+        "22 1"
+      ],
+      "values": [
+        2201
+      ]
+    },
+    {
+      "line": 20150,
+      "name": "secondPoint221",
+      "words": [
+        "22 1"
+      ],
+      "values": [
+        2201
+      ]
+    },
+    {
+      "line": 5222,
+      "name": "consentToTreatmentFrom",
+      "words": [
+        "чотирнадцяти"
+      ],
+      "values": [
+        14
+      ]
+    },
+    {
+      "line": 5225,
+      "name": "refusalOfTreatmentBy",
+      "words": [
+        "повнолітня"
+      ],
+      "values": [
+        18
+      ]
+    },
+    {
+      "line": 5237,
+      "name": "healthInformationFor",
+      "words": [
+        "повнолітня"
+      ],
+      "values": [
+        18
+      ]
+    },
+    {
+      "line": 5693,
+      "name": "travelInside",
+      "words": [
+        "чотирнадцяти",
+        "опікунів"
+      ],
+      "values": [
+        14
+      ]
+    },
+    {
+      "line": 5702,
+      "name": "travelAbroad",
+      "words": [
+        "шістнадцяти",
+        "піклувальників"
+      ],
+      "values": [
+        16
+      ]
+    },
+    {
+      "line": 20057,
+      "name": "quarantineExtends",
+      "words": [
+        "257",
+        "258",
+        "362",
+        "559",
+        "681",
+        "728",
+        "786",
+        "1293"
+      ],
+      "values": [
+        257,
+        258,
+        362,
+        559,
+        681,
+        728,
+        786,
+        1293
+      ]
+    },
+    {
+      "line": 13841,
+      "name": "contractorLimitation",
+      "words": [
+        "один",
+        "три"
+      ],
+      "values": [
+        863
+      ]
+    },
+    {
+      "line": 17102,
+      "name": "chequeLimitation",
+      "words": [
+        "один"
+      ],
+      "values": [
+        1106
+      ]
+    },
+    {
+      "line": 10049,
+      "name": "trustRightsReferTo",
+      "words": [
+        "другою"
+      ],
+      "values": [
+        2
+      ]
+    },
+    {
+      "line": 4838,
+      "name": "limitationStartsForMinor",
+      "words": [
+        "неповнолітньої особи"
+      ],
+      "values": [
+        261
+      ]
+    },
+    {
+      "line": 19373,
+      "name": "dependantIs",
+      "words": [
+        "неповнолітня або непрацездатна особа"
+      ],
+      "values": [
+        1265
+      ]
+    },
+    {
+      "line": 19472,
+      "name": "heirDeemedNotAccepted",
+      "words": [
+        "вважається таким що не прийняв її"
+      ],
+      "values": [
+        1272
+      ]
+    },
+    {
+      "line": 19421,
+      "name": "heirDeemedAccepted",
+      "words": [
+        "вважається таким що прийняв спадщину"
+      ],
+      "values": [
+        1268
+      ]
+    },
+    {
+      "line": 4028,
+      "name": "writtenBetweenEntities",
+      "words": [
+        "правочини між юридичними особами"
+      ],
+      "values": [
+        1
+      ]
+    },
+    {
+      "line": 4031,
+      "name": "writtenWithEntity",
+      "words": [
+        "крім правочинів передбачених частиною першою статті 206"
+      ],
+      "values": [
+        2
+      ]
+    },
+    {
+      "line": 20396,
+      "name": "leasingPointSaysCreditor",
+      "words": [
+        "кредитор"
+      ],
+      "values": [
+        32
+      ]
     }
   ],
   "guards": [
@@ -5426,7 +5675,7 @@
   "counts": {
     "reference": 262,
     "selfReference": 135,
-    "pin": 11
+    "pin": 34
   },
   "tallies": {
     "byKind": {
