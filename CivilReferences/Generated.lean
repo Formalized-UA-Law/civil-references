@@ -433,6 +433,10 @@ def foundersLiabilityPart : List Nat := [3]
 def soleFounderPart : List Nat := [4]
 /-- Line 3159: 5. -/
 def nextPart : List Nat := [5]
+/-- Line 18326: 2. -/
+def notWorkingMinimumWage : List Nat := [1195]
+/-- Line 18359: якщо потерпілий на момент завдання йому шкоди не працював. -/
+def notWorkingFormerEarnings : List Nat := [1197]
 
 theorem reference_count : references.length = 262 := rfl
 theorem self_reference_count : selfReferences.length = 135 := rfl
@@ -471,6 +475,10 @@ theorem self_references_missing :
 /-- The obligations of the founders stand in part three of article 153, and the same part
 speaks of «part one of this article». -/
 theorem founders_liability_names_another_part : foundersLiabilityPart ≠ foundersLiabilityPartNamed := by
+  decide
+
+/-- Two articles say how to count the earnings of a victim who was not working: 1195 and 1197. -/
+theorem not_working_victim_is_named_twice : notWorkingMinimumWage = [1195] ∧ notWorkingFormerEarnings = [1197] := by
   decide
 
 end CivilReferences.Generated

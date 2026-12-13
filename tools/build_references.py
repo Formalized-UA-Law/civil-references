@@ -52,13 +52,15 @@ PINS = [
     (3150, "foundersLiabilityPart", r"^(\d) засновники акціонерного товариства несуть солідарну відповідальність", ("3",), (3,)),
     (3156, "soleFounderPart", r"^(\d) акціонерне товариство може бути засновано однією особою", ("4",), (4,)),
     (3159, "nextPart", r"^(\d) порядок і строки вчинення дій щодо створення акціонерного товариства", ("5",), (5,)),
+    (18326, "notWorkingMinimumWage", r"^(2) у разі каліцтва або іншого ушкодження здоров.?я фізичної особи яка в момент завдання шкоди не працювала розмір відшкодування визначається виходячи з розміру мінімальної заробітної плати$", ("2",), (1195,)),
+    (18359, "notWorkingFormerEarnings", r"^(якщо потерпілий на момент завдання йому шкоди не працював) його середньомісячний заробіток дохід обчислюється за його бажанням виходячи з його заробітку до звільнення або звичайного розміру заробітної плати працівника його кваліфікації у цій місцевості", ("якщо потерпілий на момент завдання йому шкоди не працював",), (1197,)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = [
     ("articles1099to1101", r"^стаття 1(?:099|100|101)\b", []),
 ]
 
-EXPECTED_COUNTS = {'reference': 262, 'selfReference': 135, 'pin': 6}
+EXPECTED_COUNTS = {'reference': 262, 'selfReference': 135, 'pin': 8}
 EXPECTED_TALLIES = {'byKind': {'article': 139, 'bareArticle': 28, 'other': 26, 'part': 64, 'point': 5},
  'notInForce': [[3000, 1470000]],
  'anchorMissing': [],
@@ -72,6 +74,10 @@ EXTRA_LEAN = [
     "/-- The obligations of the founders stand in part three of article 153, and the same part",
     "speaks of «part one of this article». -/",
     "theorem founders_liability_names_another_part : foundersLiabilityPart ≠ foundersLiabilityPartNamed := by",
+    "  decide",
+    "",
+    "/-- Two articles say how to count the earnings of a victim who was not working: 1195 and 1197. -/",
+    "theorem not_working_victim_is_named_twice : notWorkingMinimumWage = [1195] ∧ notWorkingFormerEarnings = [1197] := by",
     "  decide",
     "",
 ]
@@ -424,6 +430,20 @@ def check_guards(lines: list[str]) -> list[dict]:
     return found
 
 
+def check_blocks(lines: list[str]) -> list[dict]:
+    """The body lines between two lines of the text, notes and anchors aside, are exactly the pinned ones."""
+    found: list[dict] = []
+    for name, first, last, expected in globals().get("BLOCKS", []):
+        hits = [
+            n for n in range(first, last + 1)
+            if lines[n - 1].strip() and not lines[n - 1].lstrip().startswith(">") and not ANCHOR_RE.match(lines[n - 1])
+        ]
+        if hits != list(expected):
+            raise ParseError(f"block {name}: lines {hits}")
+        found.append({"name": name, "lines": hits})
+    return found
+
+
 def tallies(data: dict) -> dict:
     return reference_tallies(data["references"], data["selfReferences"], data["duplicatePoints"])
 
@@ -594,6 +614,7 @@ def build(corpus: Path, skeleton: Path) -> dict:
         "duplicatePoints": parsed["duplicatePoints"],
         "pins": number_pins(lines),
         "guards": check_guards(lines),
+        "blocks": check_blocks(lines),
     }
     data["counts"] = {
         "reference": len(data["references"]),

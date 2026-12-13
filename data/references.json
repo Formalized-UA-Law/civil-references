@@ -5364,6 +5364,26 @@
       "values": [
         5
       ]
+    },
+    {
+      "line": 18326,
+      "name": "notWorkingMinimumWage",
+      "words": [
+        "2"
+      ],
+      "values": [
+        1195
+      ]
+    },
+    {
+      "line": 18359,
+      "name": "notWorkingFormerEarnings",
+      "words": [
+        "якщо потерпілий на момент завдання йому шкоди не працював"
+      ],
+      "values": [
+        1197
+      ]
     }
   ],
   "guards": [
@@ -5372,10 +5392,11 @@
       "lines": []
     }
   ],
+  "blocks": [],
   "counts": {
     "reference": 262,
     "selfReference": 135,
-    "pin": 6
+    "pin": 8
   },
   "tallies": {
     "byKind": {
