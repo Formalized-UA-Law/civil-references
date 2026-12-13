@@ -1,0 +1,6 @@
+name = "civilReferences"
+version = "0.1.0"
+defaultTargets = ["CivilReferences"]
+
+[[lean_lib]]
+name = "CivilReferences"
