@@ -489,6 +489,60 @@ def writtenBetweenEntities : List Nat := [1]
 def writtenWithEntity : List Nat := [2]
 /-- Line 20396: кредитор. -/
 def leasingPointSaysCreditor : List Nat := [32]
+/-- Line 6437: вважаються рівними. -/
+def sharesAreEqual : List Nat := [1]
+/-- Line 6440: визначається з урахуванням вкладу. -/
+def sharesByContribution : List Nat := [2]
+/-- Line 2886: якщо інше не встановлено. -/
+def partnershipGoesOnUnless : List Nat := [129]
+/-- Line 2916: якщо це передбачено. -/
+def partnershipGoesOnIf : List Nat := [132]
+/-- Line 8657: виникає з дати державної реєстрації. -/
+def indicationArises : List Nat := [501]
+/-- Line 8693: є чинним з дати наступної за датою державної реєстрації. -/
+def indicationIsValid : List Nat := [504]
+/-- Line 2964: п'ятдесяти / повного товариства. -/
+def contributorsCap : List Nat := [50]
+/-- Line 2598: місяця / коли він дізнався або мав дізнатися про таку відмову. -/
+def creditorMonthFrom : List Nat := [3]
+/-- Line 2607: місячний / після одержання повідомлення про повну або часткову відмову. -/
+def creditorMonthAfter : List Nat := [5]
+/-- Line 5963: не набуває право власності на нову річ. -/
+def reworkerGetsNothing : List Nat := [2]
+/-- Line 5969: право власності на нову річ набуває за її бажанням особа яка здійснила таку переробку. -/
+def reworkerGetsTheThing : List Nat := [4]
+/-- Line 7229: трьох. -/
+def servitudeNonUseYears : List Nat := [3]
+/-- Line 7208: один. -/
+def familyAbsenceYears : List Nat := [1]
+/-- Line 13712: виправити їх за свій рахунок з правом на відшкодування своїх витрат. -/
+def repairByDefault : List Nat := [852]
+/-- Line 13793: якщо право замовника усувати їх встановлено договором. -/
+def repairIfContract : List Nat := [858]
+/-- Line 14474: визначаються за домовленістю між ними. -/
+def carriersByAgreement : List Nat := [2]
+/-- Line 14477: визначаються законом україни про мультимодальні перевезення. -/
+def carriersByLaw : List Nat := [3]
+/-- Line 16376: 388. -/
+def mistakenFundsReferTo : List Nat := [388]
+/-- Line 6899: 388 / право власника на витребування майна від добросовісного набувача. -/
+def article388IsAbout : List Nat := [388]
+/-- Line 17696: строк. -/
+def rewardNoticeMustName : List Nat := [1144]
+/-- Line 17708: може бути встановлений строк. -/
+def rewardTermMayBeSet : List Nat := [1146]
+/-- Line 14606: можливим є пред'явлення йому претензії. -/
+def claimIsPossible : List Nat := [1]
+/-- Line 14612: у разі повної або часткової відмови перевізника задовольнити претензію або неодержання від перевізника відповіді / місячний. -/
+def suitAfterClaim : List Nat := [2]
+/-- Line 8960: семиденний. -/
+def onDemandDays : List Nat := [7]
+/-- Line 16103: тридцяти. -/
+def loanOnDemandDays : List Nat := [30]
+/-- Line 15965: установника управління. -/
+def settlorBankrupt : List Nat := [1040]
+/-- Line 16028: фізичної особи установника управління. -/
+def settlorBankruptInList : List Nat := [1044]
 
 theorem reference_count : references.length = 262 := rfl
 theorem self_reference_count : selfReferences.length = 135 := rfl
@@ -565,6 +619,31 @@ theorem second_pass_wordings :
     travelInside = [14] ∧ travelAbroad = [16] ∧ trustRightsReferTo = [2] ∧ limitationStartsForMinor = [261] ∧ dependantIs = [1265] ∧
       heirDeemedNotAccepted = [1272] ∧ heirDeemedAccepted = [1268] ∧ writtenBetweenEntities = [1] ∧ writtenWithEntity = [2] ∧
       leasingPointSaysCreditor = [32] := by
+  decide
+
+/-- The general term for an obligation on demand is seven days; a loan on demand has thirty. -/
+theorem loan_term_is_longer_than_the_general :
+    (onDemandDays.zip loanOnDemandDays).all (fun p => decide (p.1 < p.2)) = true := by
+  decide
+
+/-- One year of absence ends a family member's right of use; three years of non-use end a
+servitude in the same chapter. -/
+theorem family_right_ends_sooner :
+    (familyAbsenceYears.zip servitudeNonUseYears).all (fun p => decide (p.1 < p.2)) = true := by
+  decide
+
+/-- Pairs of wordings that give two results for one case, as read line by line. -/
+theorem linear_read_pairs :
+    sharesAreEqual = [1] ∧ sharesByContribution = [2] ∧ partnershipGoesOnUnless = [129] ∧ partnershipGoesOnIf = [132] ∧
+      indicationArises = [501] ∧ indicationIsValid = [504] ∧ creditorMonthFrom = [3] ∧ creditorMonthAfter = [5] ∧
+      reworkerGetsNothing = [2] ∧ reworkerGetsTheThing = [4] ∧ repairByDefault = [852] ∧ repairIfContract = [858] ∧
+      carriersByAgreement = [2] ∧ carriersByLaw = [3] ∧ rewardNoticeMustName = [1144] ∧ rewardTermMayBeSet = [1146] ∧
+      claimIsPossible = [1] ∧ suitAfterClaim = [2] ∧ settlorBankrupt = [1040] ∧ settlorBankruptInList = [1044] := by
+  decide
+
+/-- Article 1062 sends to article 388, whose title speaks of recovery from a good-faith acquirer;
+article 135 caps the contributions by the capital of a «повне товариство». -/
+theorem two_misdirected_wordings : mistakenFundsReferTo = article388IsAbout ∧ contributorsCap = [50] := by
   decide
 
 end CivilReferences.Generated

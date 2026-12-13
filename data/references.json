@@ -5663,6 +5663,281 @@
       "values": [
         32
       ]
+    },
+    {
+      "line": 6437,
+      "name": "sharesAreEqual",
+      "words": [
+        "вважаються рівними"
+      ],
+      "values": [
+        1
+      ]
+    },
+    {
+      "line": 6440,
+      "name": "sharesByContribution",
+      "words": [
+        "визначається з урахуванням вкладу"
+      ],
+      "values": [
+        2
+      ]
+    },
+    {
+      "line": 2886,
+      "name": "partnershipGoesOnUnless",
+      "words": [
+        "якщо інше не встановлено"
+      ],
+      "values": [
+        129
+      ]
+    },
+    {
+      "line": 2916,
+      "name": "partnershipGoesOnIf",
+      "words": [
+        "якщо це передбачено"
+      ],
+      "values": [
+        132
+      ]
+    },
+    {
+      "line": 8657,
+      "name": "indicationArises",
+      "words": [
+        "виникає з дати державної реєстрації"
+      ],
+      "values": [
+        501
+      ]
+    },
+    {
+      "line": 8693,
+      "name": "indicationIsValid",
+      "words": [
+        "є чинним з дати наступної за датою державної реєстрації"
+      ],
+      "values": [
+        504
+      ]
+    },
+    {
+      "line": 2964,
+      "name": "contributorsCap",
+      "words": [
+        "п'ятдесяти",
+        "повного товариства"
+      ],
+      "values": [
+        50
+      ]
+    },
+    {
+      "line": 2598,
+      "name": "creditorMonthFrom",
+      "words": [
+        "місяця",
+        "коли він дізнався або мав дізнатися про таку відмову"
+      ],
+      "values": [
+        3
+      ]
+    },
+    {
+      "line": 2607,
+      "name": "creditorMonthAfter",
+      "words": [
+        "місячний",
+        "після одержання повідомлення про повну або часткову відмову"
+      ],
+      "values": [
+        5
+      ]
+    },
+    {
+      "line": 5963,
+      "name": "reworkerGetsNothing",
+      "words": [
+        "не набуває право власності на нову річ"
+      ],
+      "values": [
+        2
+      ]
+    },
+    {
+      "line": 5969,
+      "name": "reworkerGetsTheThing",
+      "words": [
+        "право власності на нову річ набуває за її бажанням особа яка здійснила таку переробку"
+      ],
+      "values": [
+        4
+      ]
+    },
+    {
+      "line": 7229,
+      "name": "servitudeNonUseYears",
+      "words": [
+        "трьох"
+      ],
+      "values": [
+        3
+      ]
+    },
+    {
+      "line": 7208,
+      "name": "familyAbsenceYears",
+      "words": [
+        "один"
+      ],
+      "values": [
+        1
+      ]
+    },
+    {
+      "line": 13712,
+      "name": "repairByDefault",
+      "words": [
+        "виправити їх за свій рахунок з правом на відшкодування своїх витрат"
+      ],
+      "values": [
+        852
+      ]
+    },
+    {
+      "line": 13793,
+      "name": "repairIfContract",
+      "words": [
+        "якщо право замовника усувати їх встановлено договором"
+      ],
+      "values": [
+        858
+      ]
+    },
+    {
+      "line": 14474,
+      "name": "carriersByAgreement",
+      "words": [
+        "визначаються за домовленістю між ними"
+      ],
+      "values": [
+        2
+      ]
+    },
+    {
+      "line": 14477,
+      "name": "carriersByLaw",
+      "words": [
+        "визначаються законом україни про мультимодальні перевезення"
+      ],
+      "values": [
+        3
+      ]
+    },
+    {
+      "line": 16376,
+      "name": "mistakenFundsReferTo",
+      "words": [
+        "388"
+      ],
+      "values": [
+        388
+      ]
+    },
+    {
+      "line": 6899,
+      "name": "article388IsAbout",
+      "words": [
+        "388",
+        "право власника на витребування майна від добросовісного набувача"
+      ],
+      "values": [
+        388
+      ]
+    },
+    {
+      "line": 17696,
+      "name": "rewardNoticeMustName",
+      "words": [
+        "строк"
+      ],
+      "values": [
+        1144
+      ]
+    },
+    {
+      "line": 17708,
+      "name": "rewardTermMayBeSet",
+      "words": [
+        "може бути встановлений строк"
+      ],
+      "values": [
+        1146
+      ]
+    },
+    {
+      "line": 14606,
+      "name": "claimIsPossible",
+      "words": [
+        "можливим є пред'явлення йому претензії"
+      ],
+      "values": [
+        1
+      ]
+    },
+    {
+      "line": 14612,
+      "name": "suitAfterClaim",
+      "words": [
+        "у разі повної або часткової відмови перевізника задовольнити претензію або неодержання від перевізника відповіді",
+        "місячний"
+      ],
+      "values": [
+        2
+      ]
+    },
+    {
+      "line": 8960,
+      "name": "onDemandDays",
+      "words": [
+        "семиденний"
+      ],
+      "values": [
+        7
+      ]
+    },
+    {
+      "line": 16103,
+      "name": "loanOnDemandDays",
+      "words": [
+        "тридцяти"
+      ],
+      "values": [
+        30
+      ]
+    },
+    {
+      "line": 15965,
+      "name": "settlorBankrupt",
+      "words": [
+        "установника управління"
+      ],
+      "values": [
+        1040
+      ]
+    },
+    {
+      "line": 16028,
+      "name": "settlorBankruptInList",
+      "words": [
+        "фізичної особи установника управління"
+      ],
+      "values": [
+        1044
+      ]
     }
   ],
   "guards": [
@@ -5675,7 +5950,7 @@
   "counts": {
     "reference": 262,
     "selfReference": 135,
-    "pin": 34
+    "pin": 61
   },
   "tallies": {
     "byKind": {
